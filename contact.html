@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TapScan — Contact Us</title>
+<meta name="description" content="Get in touch with TapScan to book a demo or ask a question about turning your physical touchpoints into measurable digital experiences.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<style>
+  html, body { margin: 0; background: #F5F6FF; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  a { color: #2F3886; }
+  a:hover { color: #1C2250; }
+
+  /* Hero — brand gradient with slow drifting accents (same as case-studies / about pages) */
+  .ts-cs-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(to bottom left, #6976E7 0%, #2F3886 100%);
+  }
+  .ts-cs-hero::before,
+  .ts-cs-hero::after {
+    content: "";
+    position: absolute; inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .ts-cs-hero::before {
+    background:
+      radial-gradient(closest-side at 30% 30%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(closest-side at 70% 80%, rgba(105,118,231,0.55) 0%, rgba(105,118,231,0) 65%);
+    background-size: 140% 140%, 140% 140%;
+    background-repeat: no-repeat;
+    animation: tsCsHeroDriftA 28s ease-in-out infinite alternate;
+  }
+  .ts-cs-hero::after {
+    background:
+      radial-gradient(closest-side at 80% 25%, rgba(255,184,85,0.10) 0%, rgba(255,184,85,0) 65%),
+      radial-gradient(closest-side at 20% 75%, rgba(28,34,80,0.30) 0%, rgba(28,34,80,0) 65%);
+    background-size: 160% 160%, 160% 160%;
+    background-repeat: no-repeat;
+    animation: tsCsHeroDriftB 36s ease-in-out infinite alternate;
+    mix-blend-mode: soft-light;
+  }
+  @keyframes tsCsHeroDriftA {
+    0%   { background-position:   0%   0%,  100% 100%; }
+    50%  { background-position:  40%  20%,   60%  80%; }
+    100% { background-position: 100% 100%,    0%   0%; }
+  }
+  @keyframes tsCsHeroDriftB {
+    0%   { background-position: 100%   0%,    0% 100%; }
+    50%  { background-position:  60%  40%,   40%  60%; }
+    100% { background-position:   0% 100%,  100%   0%; }
+  }
+  .ts-cs-hero > * { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .ts-cs-hero::before, .ts-cs-hero::after { animation: none; }
+  }
+  @media (max-width: 720px) {
+    .ts-contact-form-section { padding: 48px 16px 64px !important; }
+    .ts-contact-form-card { padding: 24px !important; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root" data-screen-label="Contact Us"></div>
+
+<script type="text/babel" src="components/shared.jsx"></script>
+
+<script type="text/babel">
+function ContactApp() {
+  const onDemo = () => window.open("https://calendly.com/katie-aotc/20min", "_blank", "noopener");
+  const onLogin = () => window.open("https://tapscan-platform.vercel.app/", "_blank", "noopener");
+  const onLegal = (label) => {
+    const slug = { "Privacy": "privacy", "Terms & Conditions": "terms", "Cookies": "cookies", "Acceptable Use": "acceptable-use" }[label];
+    window.location.href = "legal/" + slug + ".html";
+  };
+  // Already on the contact page — Contact Us buttons scroll to the form.
+  const onContact = () => {
+    const el = document.getElementById("contact-form");
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 120;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div style={{ fontFamily: "Montserrat", background: "#F5F6FF" }}>
+      <window.TSHeader variant="onPhoto"
+        onNav={(id) => { if (id === "top") window.location.href = "index.html"; else window.location.href = "index.html#" + id; }}
+        onContact={onContact}
+        onLogin={onLogin}
+        onDemo={onDemo} />
+
+      {/* HERO — brand gradient, same treatment as the About / Case Studies pages */}
+      <section className="ts-cs-hero" style={{ color: "#fff", textAlign: "center", paddingTop: 200, paddingBottom: 170 }}>
+        <div style={{ maxWidth: 1480, margin: "0 auto", padding: "0 24px" }}>
+          <h1 style={{
+            fontFamily: "Montserrat", fontWeight: 900,
+            lineHeight: 1.05, margin: 0,
+            letterSpacing: "-0.02em",
+            color: "#fff",
+            textShadow: "4px 4px 4px rgba(0,0,0,0.25), -4px -4px 4px rgba(0,0,0,0.25)",
+            fontSize: 48,
+          }}>Get in Touch with TapScan<span style={{ color: "#FFB855" }}>.</span></h1>
+          <p style={{
+            fontFamily: "Montserrat", fontWeight: 300,
+            fontSize: 22, lineHeight: 1.4, marginTop: 28, marginBottom: 0,
+            color: "#fff",
+            maxWidth: 820, marginLeft: "auto", marginRight: "auto",
+            textShadow: "2px 2px 4px rgba(0,0,0,0.3)",
+          }}>Have a question or a project in mind? We&rsquo;re excited to learn about your organization and find the right way to help<span style={{ color: "#FFB855", fontWeight: 900 }}>.</span></p>
+        </div>
+      </section>
+
+      {/* FORM */}
+      <section style={{ background: "#F5F6FF", padding: "72px 24px 96px" }} className="ts-contact-form-section">
+        <div id="contact-form" className="ts-contact-form-card" style={{
+          maxWidth: 640, margin: "0 auto",
+          background: "#fff", border: "1px solid #DDDFEE", borderRadius: 16,
+          boxShadow: "2px 2px 4px rgba(139,146,205,0.25)",
+          padding: 40,
+        }}>
+          <h2 style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 28, margin: 0, color: "#212331" }}>
+            Send us a message<span style={{ color: "#FFB855" }}>.</span>
+          </h2>
+          <p style={{ fontFamily: "Montserrat", fontSize: 15, color: "#7A7D8F", marginTop: 8, marginBottom: 28 }}>
+            Prefer a live walkthrough? <a href="#" onClick={(e) => { e.preventDefault(); onDemo(); }} style={{ fontWeight: 700 }}>Book a demo</a> instead.
+          </p>
+          <window.ContactForm embedded={true} />
+        </div>
+      </section>
+
+      <window.TSFooter showContact={false} onDemo={onDemo} onContact={onContact} onLogin={onLogin} onLegal={onLegal} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<ContactApp />);
+</script>
+</body>
+</html>

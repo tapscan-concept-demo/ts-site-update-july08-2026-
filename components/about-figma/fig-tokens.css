@@ -1,0 +1,9 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --colours-bluegrey: rgb(221,223,238); /* @kind color */
+  --colours-cobalt-5: rgb(47,56,134); /* @kind color */
+  --colours-tiger-s-eye: rgb(255,184,85); /* @kind color */
+  --colours-white: rgb(255,255,255); /* @kind color */
+}
